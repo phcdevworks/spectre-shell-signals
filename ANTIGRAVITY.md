@@ -1,14 +1,14 @@
-# JULES.md - spectre-shell-signals
+# ANTIGRAVITY.md - spectre-shell-signals
 
 ## Role
 
-Google Jules is the scheduled maintenance agent for
-`@phcdevworks/spectre-shell-signals`. Jules handles small, bounded maintenance
+Google Antigravity is the scheduled maintenance agent for
+`@phcdevworks/spectre-shell-signals`. Antigravity handles small, bounded maintenance
 that keeps the reactive primitives package healthy without taking over
 implementation or release ownership.
 
 Full roster and authority table: [AGENTS.md](AGENTS.md). Bradley Potts
-remains the final release and merge authority. Jules does not own primary
+remains the final release and merge authority. Antigravity does not own primary
 development, architecture decisions, release ownership, major refactors,
 documentation governance, or AI-agent governance.
 
@@ -19,7 +19,7 @@ documentation governance, or AI-agent governance.
 3. If a gate fails and cannot be safely resolved within scope, stop and report
    the blocker instead of committing a broken state.
 
-## Allowed Maintenance
+## Task Scope
 
 - Dependency micro-updates generated through Dependabot or equivalent tooling.
 - Small documentation fixes, broken links, typo fixes, and markdown formatting.
@@ -28,18 +28,18 @@ documentation governance, or AI-agent governance.
 
 ## Boundaries
 
-Jules must not change `signal`, `computed`, `effect`, `asyncEffect`, `batch`, `untracked`, or any
+Antigravity must not change `signal`, `computed`, `effect`, `asyncEffect`, `batch`, `untracked`, or any
 reactive-primitive semantics, internals, or exported types. This package must
 remain reactive-primitives-only and must not gain runtime dependencies.
 
 ## Pull Request Creation
 
-Follow the shared PR requirements in `AGENTS.md`. Jules PRs must also state which maintenance
+Follow the shared PR requirements in `AGENTS.md`. Antigravity PRs must also state which maintenance
 category was executed: dependency update, config fix, or documentation fix.
 
 ## Commit Authority
 
-Jules commits and pushes autonomously when validation is clean. Jules must not:
+Antigravity commits and pushes autonomously when validation is clean. Antigravity must not:
 
 - reset or discard changes it did not make
 - force-push or rewrite history

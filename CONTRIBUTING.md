@@ -29,7 +29,7 @@ npm run check:ecosystem
 npm run check
 ```
 
-`npm run check` is the full gate: typecheck, lint, build, test, README version-sync, and ecosystem validation. All must pass before a commit or handoff.
+`npm run check` is the full gate: typecheck, lint, build, consumer type checks, test, README version-sync, and ecosystem validation. All must pass before a commit or handoff.
 
 ## Versioning
 

@@ -29,8 +29,8 @@ Codex should not:
 
 - GitHub Copilot is general development support inside the IDE (completions,
   small suggestions, test scaffolding, and TypeScript/API hints).
-- Google Jules is reserved for automated maintenance micro-updates.
-- Neither Copilot nor Jules replaces Codex release/readiness work or Claude
+- Google Antigravity is reserved for automated maintenance micro-updates.
+- Neither Copilot nor Antigravity replaces Codex release/readiness work or Claude
   Code lead implementation ownership.
 
 ## Operating Loop

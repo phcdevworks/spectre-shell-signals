@@ -5,9 +5,8 @@ Spectre application shell. It provides shared reactive signals for coordinating
 state and events across independently developed modules.
 
 Maintained by [PHCDevworks](https://go.phcdev.co). It is the reactive
-primitive foundation for the Spectre stack, integrated by `spectre-tokens`,
-`spectre-ui`, and `spectre-ui-astro` in `project-design`, and by
-`spectre-shell` at the app-shell layer.
+primitive foundation for the Spectre stack, composed by `spectre-shell` at the
+app-shell layer and scaffolded into `spectre-init`'s `shell-app` template.
 
 ## Repository Snapshot
 
@@ -29,18 +28,18 @@ primitive foundation for the Spectre stack, integrated by `spectre-tokens`,
 
 ## Documentation Map
 
-| Guide       | Path                         |
-| ----------- | ---------------------------- |
-| Agent rules | [AGENTS.md](AGENTS.md)       |
-| Claude Code | [CLAUDE.md](CLAUDE.md)       |
-| Codex       | [CODEX.md](CODEX.md)         |
-| Copilot     | [COPILOT.md](COPILOT.md)     |
-| Jules       | [JULES.md](JULES.md)         |
-| Grok        | [GROK.md](GROK.md)           |
-| Roadmap     | [ROADMAP.md](ROADMAP.md)     |
-| Todo        | [TODO.md](TODO.md)           |
-| Changelog   | [CHANGELOG.md](CHANGELOG.md) |
-| Security    | [SECURITY.md](SECURITY.md)   |
+| Guide       | Path                             |
+| ----------- | -------------------------------- |
+| Agent rules | [AGENTS.md](AGENTS.md)           |
+| Claude Code | [CLAUDE.md](CLAUDE.md)           |
+| Codex       | [CODEX.md](CODEX.md)             |
+| Copilot     | [COPILOT.md](COPILOT.md)         |
+| Antigravity | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
+| Grok        | [GROK.md](GROK.md)               |
+| Roadmap     | [ROADMAP.md](ROADMAP.md)         |
+| Todo        | [TODO.md](TODO.md)               |
+| Changelog   | [CHANGELOG.md](CHANGELOG.md)     |
+| Security    | [SECURITY.md](SECURITY.md)       |
 
 [![npm version](https://img.shields.io/npm/v/@phcdevworks/spectre-shell-signals.svg)](https://www.npmjs.com/package/@phcdevworks/spectre-shell-signals)
 [![CI](https://img.shields.io/github/actions/workflow/status/phcdevworks/spectre-shell-signals/ci.yml?branch=main&label=CI)](https://github.com/phcdevworks/spectre-shell-signals/actions/workflows/ci.yml)
@@ -261,15 +260,16 @@ belong to a superseded run.
 
 `spectre-shell-signals` is the reactive primitive foundation for the Spectre stack:
 
-| Package                 | Role                                                              |
-| ----------------------- | ----------------------------------------------------------------- |
-| `spectre-shell-signals` | Reactive primitives (`signal`, `computed`, `effect`)              |
-| `spectre-tokens`        | Visual language and token contracts (reactive token values)       |
-| `spectre-ui`            | Token-driven styling and class recipes (reactive component state) |
-| `spectre-ui-astro`      | Astro component layer (island lifecycle integration)              |
+| Package                 | Role                                                                 |
+| ----------------------- | -------------------------------------------------------------------- |
+| `spectre-shell-signals` | Reactive primitives (`signal`, `computed`, `effect`, `asyncEffect`)  |
+| `spectre-shell`         | Composes signals into `bootstrapApp()` and its `bootReady` signal    |
+| `spectre-init`          | Scaffolds the `shell-app` template with this package as a dependency |
 
 Consuming packages depend on this package for reactive state. They do not re-export
-its primitives or extend its API.
+its primitives or extend its API. `spectre-tokens`, `spectre-ui`, and
+`spectre-ui-astro` do not depend on this package; how app code can wire their
+values through signals is assessed in [docs/integration/](docs/integration/).
 
 ## Boundaries
 
@@ -296,7 +296,7 @@ Useful scripts:
 
 AI-agent coordination starts in [AGENTS.md](./AGENTS.md), with companion
 guidance in [CLAUDE.md](./CLAUDE.md), [CODEX.md](./CODEX.md),
-[COPILOT.md](./COPILOT.md), [JULES.md](./JULES.md), [GROK.md](./GROK.md), and
+[COPILOT.md](./COPILOT.md), [ANTIGRAVITY.md](./ANTIGRAVITY.md), [GROK.md](./GROK.md), and
 [.github/copilot-instructions.md](./.github/copilot-instructions.md).
 
 ### Troubleshooting
@@ -310,15 +310,16 @@ guidance in [CLAUDE.md](./CLAUDE.md), [CODEX.md](./CODEX.md),
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including cutting tagged releases and
-GitHub Releases, and production stabilization. Jules handles small automated
+GitHub Releases, and production stabilization. Antigravity handles small automated
 fixes and dependency updates. GitHub Copilot provides development support.
 
-All AI agents with repository access (Claude Code, Codex, Copilot, Jules)
-have commit, push, and tag authority in this repository. Publishing to npm
-remains Bradley Potts's sole authority. See [AGENTS.md](AGENTS.md) for the
-full commit-policy and release-authority grant.
+Codex, Copilot, and Antigravity have commit, push, and tag authority in this
+repository. Claude Code has read-only git access and hands validated work to
+Codex or Bradley Potts to commit. Publishing to npm remains Bradley Potts's
+sole authority. See [AGENTS.md](AGENTS.md) for the full commit-policy and
+release-authority grant.
 
 **Protected from automated change:** the reactive-primitives-only scope (no
 DOM rendering, routing, lifecycle orchestration, async scheduling, stores,
@@ -327,7 +328,7 @@ persistence, or framework adapters added locally). See
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The gate is `npm run check` — typecheck, lint, build, test, README version-sync, and ecosystem validation must all pass. Do not expand the reactive-primitives scope; see [AGENTS.md](./AGENTS.md) for boundaries.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The gate is `npm run check` — typecheck, lint, build, consumer type checks, test, README version-sync, and ecosystem validation must all pass. Do not expand the reactive-primitives scope; see [AGENTS.md](./AGENTS.md) for boundaries.
 
 ## Release Notes
 

@@ -36,7 +36,8 @@ Use this checklist before release, publish, or PR handoff work.
 ## Validation
 
 - Run `npm run check`.
-- Confirm the full gate passes: typecheck, lint, build, and test.
+- Confirm the full gate passes: typecheck, lint, build, consumer type checks,
+  test, README version-sync, and ecosystem validation.
 - Do not claim success if any part fails or was skipped.
 
 ## Handoff

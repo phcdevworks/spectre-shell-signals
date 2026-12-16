@@ -13,7 +13,7 @@ If implementation is incomplete or any required check fails, keep the TODO item 
 
 **Package:** `@phcdevworks/spectre-shell-signals`
 **Human owner:** Bradley Potts
-**Primary AI developer:** Claude Code (claude-sonnet-4-6)
+**Primary AI developer:** Claude Code
 
 This file is the authoritative guide for Claude Code operating in this
 repository. Read it before touching any source file.
@@ -25,17 +25,16 @@ Claude Code is the lead implementation authority for reactive primitive
 authoring, source changes, and architecture. Resolve implementation conflicts
 by referencing this file and `AGENTS.md`.
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
+**Claude Code has read-only git access in this repo, as part of a companywide
 policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or
-any other git command — read-only or mutating — here. This supersedes the
+any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the
 prior commit/push/tag grant described in [AGENTS.md](AGENTS.md). OpenAI
 Codex now executes all git operations for this repo; see
 [AGENTS.md](AGENTS.md) and [CODEX.md](CODEX.md).
 
-When work is ready, Claude Code runs all validation, then stops short of any
-git command and hands off to Codex (or Bradley Potts) with a summary of
+When work is ready, Claude Code runs all validation, then stops short of any mutating git command and hands off to Codex (or Bradley Potts) with a summary of
 files changed and validation performed.
 
 ## Pull Request Creation

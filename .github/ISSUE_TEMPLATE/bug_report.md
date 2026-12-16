@@ -1,23 +1,23 @@
 ---
 name: Bug report
-about: Report a reproducible problem in this package
+about: Create a report to help us improve
 labels: bug
 ---
 
 ## Description
 
-## Steps to reproduce
+## Steps to Reproduce
 
-## Expected behavior
+## Expected Behavior
 
-## Actual behavior
+## Actual Behavior
 
-## Validation command(s) and result(s)
+## Screenshots or Logs
 
 ## Environment
 
-- Package version:
-- Node and package manager:
+- Version:
+- Runtime (Node, PHP, browser):
 - OS:
 
-## Additional context
+## Additional Context

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security issue
-    url: https://github.com/phcdevworks
-    about: Please report security issues through the appropriate private channel.
+    url: https://github.com/phcdevworks/spectre-shell-signals/blob/main/SECURITY.md
+    about: Report security issues privately, as described in SECURITY.md.

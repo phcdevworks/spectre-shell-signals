@@ -18,7 +18,7 @@ including cutting the release itself (see "Release-Readiness Checklist").
 Codex is now also responsible for executing git operations — commit, push,
 tag — for work Claude Code has validated and handed off in this repo, in
 addition to Codex's own documentation, release, and hygiene commits, since
-Claude Code has zero git access companywide as of 2026-08-13.
+Claude Code has read-only git access companywide as of 2026-12-12 (none from 2026-08-13).
 
 ## Entry Point
 
@@ -108,7 +108,10 @@ Before cutting a release:
    changelog content — `--notes` inline freeform text is never used, even for
    a short release. Do not include version, tag, or roadmap phase labels in
    GitHub Release titles.
-6. `npm publish` is **not** run by Codex — that stays with Bradley Potts.
+6. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
+   runs the manual `Publish to npm` workflow
+   (`.github/workflows/publish.yml`) from the Actions tab once the tag is
+   pushed.
 7. Summarize changed files, validation status, public behavior impact, and
    any unresolved risk for Bradley Potts, including the npm publish step
    still pending his action.
@@ -149,3 +152,13 @@ When guidance conflicts, resolve in this order:
 3. `AGENTS.md` - shared agent boundaries
 4. This file (`CODEX.md`) - Codex operational procedures
 5. `ROADMAP.md` / `TODO.md` - planning documents, may be stale
+
+## Operating Principles
+
+1. Read `AGENTS.md` before taking any action.
+2. Keep changes scoped, conservative, and aligned with existing repository
+   patterns.
+3. Run `npm run check` before every commit; never commit a failing state.
+4. Never hand-edit generated outputs; regenerate them from source.
+5. Keep standard-owned files and sections in line with the HQ
+   `REPO_STANDARD.md` rather than diverging locally.
